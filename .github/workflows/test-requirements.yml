@@ -1,0 +1,19 @@
+name: Test requirements
+on: [push, workflow_dispatch]
+
+jobs:
+  install:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [xcode-27, windows-latest]
+        python-version: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -c "import platform; print(platform.platform())"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip check
